@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Periodic Table Explorer</title>
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    #main {
+      text-align: center;
+    }
+    #searchBox {
+      margin: 10px;
+      padding: 5px;
+      width: 200px;
+    }
+    .table {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+    .box {
+      border: 1px solid black;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: black;
+    }
+    .box:hover {
+      outline: 2px solid black;
+    }
+    #informationBox {
+      width: 200px;
+      border: 1px solid black;
+      padding: 10px;
+      border-radius: 5px;
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="main">
+    <h2>Periodic Table Explorer</h2>
+    <input type="text" id="searchBox" placeholder="Search element...">
+    <div id="tableArea" class="table"></div>
+  </div>
+
+  <div id="informationBox">
+    <h3>Element Info</h3>
+    <p>Click on an element to see its details.</p>
+  </div>
+
+  <script>
+    // List of 30 elements (with type for colors)
+    const elementList = [
+      { symbol: "H", name: "Hydrogen", num: 1, type: "nonmetal" },
+      { symbol: "He", name: "Helium", num: 2, type: "noblegas" },
+      { symbol: "Li", name: "Lithium", num: 3, type: "metal" },
+      { symbol: "Be", name: "Beryllium", num: 4, type: "metal" },
+      { symbol: "B", name: "Boron", num: 5, type: "metalloid" },
+      { symbol: "C", name: "Carbon", num: 6, type: "nonmetal" },
+      { symbol: "N", name: "Nitrogen", num: 7, type: "nonmetal" },
+      { symbol: "O", name: "Oxygen", num: 8, type: "nonmetal" },
+      { symbol: "F", name: "Fluorine", num: 9, type: "nonmetal" },
+      { symbol: "Ne", name: "Neon", num: 10, type: "noblegas" },
+      { symbol: "Na", name: "Sodium", num: 11, type: "metal" },
+      { symbol: "Mg", name: "Magnesium", num: 12, type: "metal" },
+      { symbol: "Al", name: "Aluminum", num: 13, type: "metal" },
+      { symbol: "Si", name: "Silicon", num: 14, type: "metalloid" },
+      { symbol: "P", name: "Phosphorus", num: 15, type: "nonmetal" },
+      { symbol: "S", name: "Sulfur", num: 16, type: "nonmetal" },
+      { symbol: "Cl", name: "Chlorine", num: 17, type: "nonmetal" },
+      { symbol: "Ar", name: "Argon", num: 18, type: "noblegas" },
+      { symbol: "K", name: "Potassium", num: 19, type: "metal" },
+      { symbol: "Ca", name: "Calcium", num: 20, type: "metal" },
+      { symbol: "Sc", name: "Scandium", num: 21, type: "metal" },
+      { symbol: "Ti", name: "Titanium", num: 22, type: "metal" },
+      { symbol: "V", name: "Vanadium", num: 23, type: "metal" },
+      { symbol: "Cr", name: "Chromium", num: 24, type: "metal" },
+      { symbol: "Mn", name: "Manganese", num: 25, type: "metal" },
+      { symbol: "Fe", name: "Iron", num: 26, type: "metal" },
+      { symbol: "Co", name: "Cobalt", num: 27, type: "metal" },
+      { symbol: "Ni", name: "Nickel", num: 28, type: "metal" },
+      { symbol: "Cu", name: "Copper", num: 29, type: "metal" },
+      { symbol: "Zn", name: "Zinc", num: 30, type: "metal" }
+    ];
+
+    const tableArea = document.getElementById("tableArea");
+    const infoBox = document.getElementById("informationBox");
+    const searchBox = document.getElementById("searchBox");
+
+    // Color by type
+    function getColor(type) {
+      if (type === "metal") return "lightgreen";
+      if (type === "nonmetal") return "lightblue";
+      if (type === "metalloid") return "violet";
+      if (type === "noblegas") return "khaki";
+      return "white";
+    }
+
+    // Function to show all elements
+    function showElements(list) {
+      tableArea.innerHTML = "";
+      list.forEach(ele => {
+        const div = document.createElement("div");
+        div.className = "box";
+        div.style.backgroundColor = getColor(ele.type);
+        div.textContent = ele.symbol;
+        div.onclick = function() {
+          infoBox.innerHTML = `
+            <h3>${ele.name}</h3>
+            <p><b>Symbol:</b> ${ele.symbol}</p>
+            <p><b>Atomic Number:</b> ${ele.num}</p>
+            <p><b>Type:</b> ${ele.type}</p>
+          `;
+        };
+        tableArea.appendChild(div);
+      });
+    }
+
+    // Search bar filter
+    searchBox.oninput = function() {
+      const value = searchBox.value.toLowerCase();
+      const filtered = elementList.filter(e =>
+        e.name.toLowerCase().includes(value) ||
+        e.symbol.toLowerCase().includes(value)
+      );
+      showElements(filtered);
+    };
+
+    showElements(elementList);
+  </script>
+
+</body>
+</html>

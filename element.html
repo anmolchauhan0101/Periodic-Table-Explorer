@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Element Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <button onclick="goBack()" class="back-btn">⬅ Back</button>
+    <div id="element-details"></div>
+  </div>
+  <script>
+  const el = JSON.parse(localStorage.getItem('selectedElement'));
+  if (el) {
+    document.getElementById('element-details').innerHTML = `
+      <h1>${el.name} (${el.symbol})</h1>
+      <p><strong>Atomic Number:</strong> ${el.number}</p>
+      <p><strong>Atomic Mass:</strong> ${el.atomicMass}</p>
+      <p><strong>Group:</strong> ${el.group}</p>
+      <p><strong>Period:</strong> ${el.period}</p>
+      <p><strong>Type:</strong> ${el.type}</p>  <!--  Added type -->
+    `;
+  }
+  function goBack() {
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>
